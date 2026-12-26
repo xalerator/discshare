@@ -1,0 +1,13 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y clang lld llvm libc6-dev-mipsel-cross linux-libc-dev-mipsel-cross
+      - run: unzip -o DISC_Share_Plus_v0_8_github.zip && bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DISC_Share_Plus
+          path: dist/
